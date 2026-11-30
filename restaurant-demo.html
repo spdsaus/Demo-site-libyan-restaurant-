@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample restaurant website | موقع مطعم تجريبي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F4;--ink:#14231F;--mut:#526560;--sur:#fff;--line:#D9DFD9;--a:#1F5C4A;--at:#1F5C4A;--g:#E0A526;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0D1916;--ink:#EAF1EE;--mut:#9DB3AB;--sur:#14261F;--line:#25413A;--at:#6FD0AE}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Cairo,system-ui,sans-serif;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+h1,h2,h3{font-family:"Reem Kufi",Cairo,system-ui,sans-serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.demo{background:var(--ink);color:var(--bg);padding:7px 14px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:8px}
+.brand{font:700 21px "Reem Kufi",Cairo;margin-inline-end:auto;color:var(--at)}
+.nav button{background:none;border:0;padding:6px 12px;border-radius:99px;font-weight:600;min-height:40px}
+.nav button[aria-current="page"]{background:var(--a);color:#fff}
+.nav .lg{border:1px solid var(--line)}
+.hero{padding:44px 0 30px;background:linear-gradient(180deg,var(--sur),var(--bg))}
+.hero h1{font-size:clamp(42px,12vw,86px);font-weight:700;margin-top:14px}
+.tag{font-size:20px;color:var(--mut);max-width:30ch;margin:12px 0 20px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--sur);border-radius:99px;padding:2px 14px;font-weight:600;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9AA9A5}.on .dot{background:#1E9E5A}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:10px 22px;min-height:48px;font-weight:700;background:var(--a);color:#fff;text-decoration:none}
+.btn.alt{background:transparent;color:var(--at);box-shadow:inset 0 0 0 2px var(--a)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:30px 0}
+h2{font-size:30px;margin-bottom:14px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.how{background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:18px}
+.how b{font-size:28px;display:block}.how h3{font-size:20px;color:var(--at)}.how p{margin:4px 0 0;color:var(--mut);font-size:15.5px}
+.card{background:var(--sur);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tile{height:112px;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,var(--a),var(--g))}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.cb h3{font-size:20px}.cb p{margin:2px 0 10px;color:var(--mut);font-size:15px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr{font-weight:700;color:var(--at);font-size:18px}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:40px;height:40px;border-radius:50%;border:0;background:var(--a);color:#fff;font-size:22px;line-height:1}
+.q button.m{background:transparent;color:var(--at);box-shadow:inset 0 0 0 2px var(--a)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--sur);border-radius:99px;padding:4px 16px;min-height:40px;font-weight:600}
+.chips button[aria-pressed="true"]{background:var(--a);color:#fff;border-color:var(--a)}
+.two{display:grid;gap:26px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.soc{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.bar{position:fixed;inset-inline:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:520px;margin-inline:auto;z-index:40;display:none}
+.bar.on{display:block}.bar .btn{width:100%;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:50}.ov.on{display:flex}
+.sh{background:var(--sur);width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.seg{display:flex;gap:8px;margin:14px 0 10px}.seg button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--a);color:#fff;border-color:var(--a)}
+.sh input,.sh select,.sh textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;min-height:44px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:8px 0 12px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px;font:13px/1.5 Cairo,monospace;margin:0 0 12px;max-height:160px;overflow:auto}
+.lnk{background:none;border:0;color:var(--mut);width:100%;min-height:44px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:420px;margin-inline:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:15px;text-align:center;z-index:70;opacity:0;transition:.25s;pointer-events:none}.toast.on{opacity:1}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:10px 0 20px}
+</style>
+</head>
+<body>
+<div class="demo">SAMPLE DESIGN PREVIEW — NOT AN OFFICIAL BUSINESS WEBSITE<br>تصميم تجريبي — ليس الموقع الرسمي لأي نشاط</div>
+<noscript><div style="padding:28px 20px;text-align:center;font-size:19px;line-height:1.9;background:#14231F;color:#fff">This demo needs a web browser to work.<br>Open it in Chrome: tap the ⋮ menu, then “Open in browser”.<br><br>هذا العرض يحتاج متصفح الإنترنت.<br>افتحه في كروم: اضغط ⋮ ثم «فتح في المتصفح».</div></noscript>
+<nav class="nav"><div class="wrap"><span class="brand" id="br"></span><button id="n1"></button><button id="n2"></button><button class="lg" id="lg"></button></div></nav>
+<main id="app"></main>
+<div class="bar" id="bar"><button class="btn" id="bb"></button></div>
+<div class="ov" id="ov"><div class="sh" role="dialog" aria-modal="true">
+<h2 id="s-t"></h2><div id="lns"></div>
+<div class="tot"><span id="s-tl"></span><span id="tt"></span></div>
+<div class="seg" id="seg"></div>
+<input id="f1"><select id="f2"></select>
+<textarea id="nt" rows="2"></textarea>
+<pre id="pv"></pre>
+<p class="note" id="dn" style="margin:0 0 10px"></p>
+<button class="btn" id="send" style="width:100%"></button><button class="lnk" id="cl"></button>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== CONFIG: change these for each restaurant ===== */
+var CFG={
+name:["Your Restaurant Name","اسم مطعمك"],
+tag:["Fresh food, made the way you like it.","أكل طازج على ذوقك."],
+wa:"", /* restaurant WhatsApp, digits only with country code, e.g. 218912345678. Empty = demo mode */
+modes:["dine","take"], /* use ["dine"] or ["take"] to offer only one */
+cur:["LYD","د.ل"],
+addr:["Street name, Tripoli, Libya","اسم الشارع، طرابلس، ليبيا"],
+hours:[720,1440],
+socials:["Instagram","Facebook","TikTok"]
+};
+var CATS=[["main","Main dishes","أطباق رئيسية"],["grill","Grill & sandwiches","مشاوي وساندويتشات"],["start","Starters","مقبلات"],["drink","Drinks & sweets","مشروبات وحلويات"]];
+/* category, icon, name EN, name AR, desc EN, desc AR, price */
+var M=[
+["main","🥘","Libyan couscous","كسكسي ليبي","Lamb and vegetables","لحم وخضار",28],
+["main","🍲","Bazin","بازين","Barley dough with sauce","عجينة الشعير مع الصلصة",24],
+["main","🍛","Mbakbka","مبكبكة","Pasta in spicy tomato sauce","معكرونة بصلصة طماطم حارة",18],
+["grill","🍖","Mixed grill","مشاوي مشكلة","Lamb, chicken and kofta","لحم ودجاج وكفتة",45],
+["grill","🌯","Chicken shawarma","شاورما دجاج","Wrapped fresh","ملفوفة طازجة",12],
+["grill","🍔","Burger","برجر","Beef patty and fries","قطعة لحم مع بطاطس",15],
+["grill","🍕","Pizza","بيتزا","Baked to order","تُخبز عند الطلب",20],
+["start","🥣","Libyan soup","شربة ليبية","Hot, served with bread","ساخنة مع الخبز",10],
+["start","🥗","Fresh salad","سلطة طازجة","Crisp and light","خفيفة ومقرمشة",8],
+["drink","🍹","Fresh juice","عصير طازج","Made when you order","يُحضّر عند الطلب",7],
+["drink","🍵","Mint tea","شاي بالنعناع","Hot and sweet","ساخن ومحلّى",4],
+["drink","🍰","Sweet of the day","حلوى اليوم","Ask what is ready","اسأل عن المتوفر",9]
+];
+var TX={
+home:["Home","الرئيسية"],menu:["Menu","القائمة"],lg:["العربية","English"],open:["Open now","مفتوح الآن"],closed:["Closed now","مغلق الآن"],
+order:["Order now","اطلب الآن"],view:["See the menu","شاهد القائمة"],
+how:["How ordering works","كيف يعمل الطلب"],
+h1:["Dine-in","داخل المطعم"],p1:["Sit down, choose from your phone, and the order goes to the kitchen on WhatsApp.","اجلس واختر من هاتفك وسيصل الطلب للمطبخ عبر واتساب."],
+h2:["Takeaway","سفري"],p2:["Order ahead, pick a time, and collect it when it is ready.","اطلب مسبقاً واختر الوقت واستلمه جاهزاً."],
+h3:["Sent on WhatsApp","يصل عبر واتساب"],p3:["No app and no sign-up. The restaurant gets a clear message with every detail.","بدون تطبيق وبدون تسجيل. يصل المطعم رسالة واضحة بكل التفاصيل."],
+about:["About us","من نحن"],abt:["Sample text. Your story goes here: who you are, what you cook and what makes you different.","نص تجريبي. هنا قصتكم: من أنتم وماذا تطبخون وما الذي يميزكم."],
+pop:["Popular dishes","الأطباق الأكثر طلباً"],all:["All","الكل"],
+hrs:["Opening hours","ساعات العمل"],hd:["Every day","كل يوم"],loc:["Find us","موقعنا"],soc:["Follow us","تابعنا"],
+smp:["Sample items and prices. Your real menu and photos go here.","أصناف وأسعار تجريبية. قائمتكم وصوركم الحقيقية هنا."],
+view2:["View order","عرض الطلب"],yo:["Your order","طلبك"],tot:["Total","المجموع"],
+dine:["Dine-in","داخل المطعم"],take:["Takeaway","سفري"],tbl:["Table number","رقم الطاولة"],nm:["Your name","اسمك"],
+tm:["Pickup time","وقت الاستلام"],asap:["As soon as possible","في أقرب وقت"],min:["minutes","دقيقة"],notes:["Notes (optional)","ملاحظات (اختياري)"],
+send:["Send order on WhatsApp","أرسل الطلب عبر واتساب"],cl:["Keep browsing","متابعة التصفح"],
+dn:["Demo: WhatsApp will let you pick any contact. On the real site this goes straight to the restaurant’s number.","تجربة: سيتيح لك واتساب اختيار أي جهة اتصال. في الموقع الحقيقي يذهب الطلب مباشرة لرقم المطعم."],
+needT:["Please enter your table number","الرجاء إدخال رقم الطاولة"],needN:["Please enter your name","الرجاء إدخال اسمك"],
+smpl:["Sample button. Your real page goes here.","زر تجريبي. صفحتكم الحقيقية هنا."],ft:["Sample design for preview only.","تصميم تجريبي للعرض فقط."],
+neo:["NEW ORDER","طلب جديد"],ty:["Type","النوع"],ord:["Order","الطلب"],sm:["(sample order from the demo)","(طلب تجريبي من العرض)"]};
+var L=1,page="home",cat="all",mode=CFG.modes[0],cart={},tt;
+var $=function(i){return document.getElementById(i)};
+function t(k){return TX[k][L]}
+function nm(x){return x[L?3:2]}
+function price(n){return n+" "+CFG.cur[L]}
+function fm(m){var h=Math.floor(m/60)%24,mi=m%60,ap=h<12?(L?"ص":"AM"):(L?"م":"PM");h=h%12||12;return h+":"+(mi<10?"0":"")+mi+" "+ap}
+function isOpen(){var o={};new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Tripoli",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});var m=+o.hour*60+ +o.minute;return m>=CFG.hours[0]&&m<CFG.hours[1]}
+function toast(s){var e=$("toast");e.textContent=s;e.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on")},2400)}
+function cnt(){var c=0;for(var i in cart)c+=cart[i];return c}
+function sum(){var s=0;for(var i in cart)s+=cart[i]*M[i][6];return s}
+function add(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);if(!cart[i])delete cart[i];var y=scrollY;draw();scrollTo(0,y)}
+function card(i){var x=M[i],q=cart[i]||0;
+return'<div class="card"><div class="tile" aria-hidden="true">'+x[1]+'</div><div class="cb"><h3>'+nm(x)+'</h3><p>'+x[L?5:4]+'</p><div class="row"><span class="pr">'+price(x[6])+'</span><span class="q">'+(q?'<button class="m" onclick="add('+i+',-1)" aria-label="-">−</button><b>'+q+'</b>':'')+'<button onclick="add('+i+',1)" aria-label="+">+</button></span></div></div></div>'}
+function home(){var s=L?"":"-en";
+return'<section class="hero"><div class="wrap"><div class="pill'+(isOpen()?' on':'')+'"><span class="dot"></span>'+(isOpen()?t("open"):t("closed"))+'</div><h1>'+CFG.name[L]+'</h1><p class="tag">'+CFG.tag[L]+'</p><div class="acts"><a class="btn" href="#menu'+s+'">'+t("order")+'</a><a class="btn alt" href="#menu'+s+'">'+t("view")+'</a></div></div></section>'+
+'<div class="wrap"><section><h2>'+t("how")+'</h2><div class="cards"><div class="how"><b>🪑</b><h3>'+t("h1")+'</h3><p>'+t("p1")+'</p></div><div class="how"><b>🛍️</b><h3>'+t("h2")+'</h3><p>'+t("p2")+'</p></div><div class="how"><b>💬</b><h3>'+t("h3")+'</h3><p>'+t("p3")+'</p></div></div></section>'+
+'<section><h2>'+t("pop")+'</h2><div class="cards">'+[0,3,4].map(card).join("")+'</div></section>'+
+'<section><h2>'+t("about")+'</h2><p style="max-width:60ch">'+t("abt")+'</p></section>'+
+'<section class="two"><div><h2>'+t("hrs")+'</h2><p style="margin:0"><b>'+t("hd")+'</b> <span dir="ltr">'+fm(CFG.hours[0])+' – '+fm(CFG.hours[1])+'</span></p><h2 style="margin-top:22px">'+t("loc")+'</h2><p style="margin:0 0 12px">'+CFG.addr[L]+'</p><button class="btn alt" data-d>'+(L?"الاتجاهات":"Get directions")+'</button></div>'+
+'<div><h2>'+t("soc")+'</h2><div class="soc">'+CFG.socials.map(function(n){return'<button class="btn alt" data-d>'+n+'</button>'}).join("")+'</div></div></section></div>'}
+function menu(){var l=M.map(function(x,i){return i}).filter(function(i){return cat==="all"||M[i][0]===cat});
+return'<div class="wrap"><section><h2>'+t("menu")+'</h2><div class="chips"><button aria-pressed="'+(cat==="all")+'" onclick="cat=\'all\';draw()">'+t("all")+'</button>'+CATS.map(function(c){return'<button aria-pressed="'+(cat===c[0])+'" onclick="cat=\''+c[0]+'\';draw()">'+c[L?2:1]+'</button>'}).join("")+'</div><div class="cards">'+l.map(card).join("")+'</div><p class="note">'+t("smp")+'</p></section></div>'}
+function msg(){var f=$("f1").value.trim(),lines=Object.keys(cart).map(function(i){var x=M[i];return"• "+cart[i]+" × "+nm(x)+" = "+price(cart[i]*x[6])}),m=["*"+t("neo")+"* — "+CFG.name[L],"*"+t("ty")+":* "+t(mode)];
+if(mode==="dine")m.push("*"+t("tbl")+":* "+(f||"—"));else{m.push("*"+t("nm")+":* "+(f||"—"));m.push("*"+t("tm")+":* "+$("f2").options[$("f2").selectedIndex].text)}
+m.push("","*"+t("ord")+":*");m=m.concat(lines);m.push("","*"+t("tot")+":* "+price(sum()));var n=$("nt").value.trim();if(n)m.push("*"+t("notes").replace(" (optional)","").replace(" (اختياري)","")+":* "+n);m.push("",t("sm"));return m.join("\n")}
+function sheet(){$("lns").innerHTML=Object.keys(cart).map(function(i){var x=M[i];return'<div class="ln"><span>'+nm(x)+'<br><small>'+price(x[6])+'</small></span><span class="q"><button class="m" onclick="add('+i+',-1)">−</button><b>'+cart[i]+'</b><button onclick="add('+i+',1)">+</button></span></div>'}).join("");
+$("tt").textContent=price(sum());if(!cnt())$("ov").classList.remove("on");
+$("seg").innerHTML=CFG.modes.map(function(k){return'<button aria-pressed="'+(mode===k)+'" onclick="mode=\''+k+'\';sheet()">'+t(k)+'</button>'}).join("");
+$("f1").placeholder=mode==="dine"?t("tbl"):t("nm");$("f1").inputMode=mode==="dine"?"numeric":"text";$("f2").style.display=mode==="take"?"":"none";$("pv").textContent=msg()}
+function draw(){var h=document.documentElement;h.lang=L?"ar":"en";h.dir=L?"rtl":"ltr";
+$("br").textContent=CFG.name[L];$("n1").textContent=t("home");$("n2").textContent=t("menu");$("lg").textContent=t("lg");
+$("n1").setAttribute("aria-current",page==="home"?"page":"false");$("n2").setAttribute("aria-current",page==="menu"?"page":"false");
+$("app").innerHTML=page==="menu"?menu():home();
+document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){toast(t("smpl"))}});
+var c=cnt();$("bar").classList.toggle("on",c>0);$("bb").innerHTML='<span>🛒 '+t("view2")+' ('+c+')</span><span>'+price(sum())+'</span>';
+$("s-t").textContent=t("yo");$("s-tl").textContent=t("tot");$("nt").placeholder=t("notes");$("send").textContent=t("send");$("cl").textContent=t("cl");$("dn").textContent=CFG.wa?"":t("dn");
+var si=Math.max(0,$("f2").selectedIndex);$("f2").innerHTML=[0,15,30,45,60].map(function(m){return'<option>'+(m?m+" "+t("min"):t("asap"))+'</option>'}).join("");$("f2").selectedIndex=si;
+if(c)sheet();document.title=CFG.name[L]}
+function route(){var h=location.hash.slice(1).split("-");page=h[0]==="menu"?"menu":"home";L=h[1]==="en"?0:1;draw()}
+$("n1").onclick=function(){location.hash="home"+(L?"":"-en")};$("n2").onclick=function(){location.hash="menu"+(L?"":"-en")};
+$("lg").onclick=function(){location.hash=page+(L?"-en":"")};
+$("bb").onclick=function(){sheet();$("ov").classList.add("on")};$("cl").onclick=function(){$("ov").classList.remove("on")};
+$("ov").onclick=function(e){if(e.target===this)this.classList.remove("on")};
+["f1","f2","nt"].forEach(function(i){$(i).oninput=function(){$("pv").textContent=msg()}});
+$("send").onclick=function(){var f=$("f1").value.trim();if(!f){toast(mode==="dine"?t("needT"):t("needN"));$("f1").focus();return}
+window.open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(msg()),"_blank","noopener")};
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
